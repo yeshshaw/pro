@@ -1,0 +1,56 @@
+@media screen and (max-width: 1024px) {
+  .main-container {
+    grid-template-columns: 210px 1fr;
+    gap: 20px;
+  }
+
+  .sidebar,
+  .main-content {
+    padding: 20px;
+  }
+
+  .project-container {
+    grid-template-columns: 1fr;
+  }
+
+  .site-navbar {
+    padding: 12px;
+  }
+}
+
+@media screen and (max-width: 750px) {
+  .site-wrapper {
+    padding: 14px;
+  }
+
+  .main-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sidebar {
+    height: auto;
+    position: static;
+  }
+
+  .nav-links {
+    justify-content: center;
+  }
+
+  .heading {
+    font-size: 1.75rem;
+  }
+
+  .contact-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-block {
+    padding: 18px;
+  }
+
+  .nav-link {
+    padding: 5px 9px;
+    font-size: 0.92rem;
+  }
+}

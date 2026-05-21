@@ -1,0 +1,122 @@
+:root {
+  --font-primary: 'Poppins', 'Segoe UI', sans-serif;
+  --bg-deep: #111216;
+  --bg-surface: rgba(23, 25, 32, 0.58);
+  --bg-card: rgba(20, 22, 30, 0.52);
+  --border-soft: rgba(255, 255, 255, 0.2);
+  --border-strong: rgba(255, 255, 255, 0.3);
+  --text-primary: #e0e0e0;
+  --text-secondary: #c0c0c0;
+  --text-muted: #a0a0a0;
+  --brand: #ffbf00;
+  --accent-cyan: #7db6ff;
+  --shadow-soft:
+    0 20px 45px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-elevated:
+    0 24px 50px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  font-family: var(--font-primary);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.02), transparent 55%),
+    radial-gradient(circle at top right, rgba(255, 191, 0, 0.14), transparent 36%),
+    radial-gradient(circle at bottom left, rgba(126, 166, 255, 0.1), transparent 28%),
+    var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+body::before {
+  width: 260px;
+  height: 260px;
+  top: 8%;
+  right: 4%;
+  background: rgba(255, 191, 0, 0.18);
+}
+
+body::after {
+  width: 320px;
+  height: 320px;
+  bottom: 6%;
+  left: 2%;
+  background: rgba(89, 130, 255, 0.18);
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.glass-panel {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02)),
+    var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: var(--shadow-soft);
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.2), transparent 38%);
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@supports not (backdrop-filter: blur(10px)) {
+  .glass-panel {
+    background: rgba(27, 29, 38, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
